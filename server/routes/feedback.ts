@@ -64,8 +64,9 @@ export function registerFeedbackRoutes(app: Express): void {
       console.error("Service vote error:", err);
       if (err instanceof z.ZodError) {
         res.status(400).json(createErrorResponse("Invalid vote data", undefined, err.errors));
-      } else if ((err as any)?.code === '23503') {
-        // Postgres FK violation — serviceId doesn't exist in services table
+      } else if (((err as any)?.code ?? (err as any)?.cause?.code) === '23503') {
+        // Postgres FK violation — serviceId doesn't exist in services table.
+        // drizzle-orm >=0.44 wraps driver errors, so the pg code is on err.cause.
         res.status(400).json(createErrorResponse("Service not found"));
       } else {
         res.status(500).json(createErrorResponse("Failed to record vote"));
