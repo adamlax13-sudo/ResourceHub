@@ -43,7 +43,7 @@ export function registerFeedbackRoutes(app: Express): void {
     } catch (err) {
       console.error("Feedback error:", err);
       if (err instanceof z.ZodError) {
-        res.status(400).json(createErrorResponse("Invalid feedback data", undefined, err.errors));
+        res.status(400).json(createErrorResponse("Invalid feedback data", undefined, err.issues));
       } else {
         res.status(500).json(createErrorResponse("Failed to submit feedback"));
       }
@@ -63,7 +63,7 @@ export function registerFeedbackRoutes(app: Express): void {
     } catch (err) {
       console.error("Service vote error:", err);
       if (err instanceof z.ZodError) {
-        res.status(400).json(createErrorResponse("Invalid vote data", undefined, err.errors));
+        res.status(400).json(createErrorResponse("Invalid vote data", undefined, err.issues));
       } else if (((err as any)?.code ?? (err as any)?.cause?.code) === '23503') {
         // Postgres FK violation — serviceId doesn't exist in services table.
         // drizzle-orm >=0.44 wraps driver errors, so the pg code is on err.cause.

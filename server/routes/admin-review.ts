@@ -22,7 +22,7 @@ const rejectSchema = z.object({
 });
 
 const updateChangeRequestSchema = z.object({
-  proposedChanges: z.record(z.unknown()).optional(),
+  proposedChanges: z.record(z.string(), z.unknown()).optional(),
   reviewNotes: z.string().max(1000).optional(),
 });
 
