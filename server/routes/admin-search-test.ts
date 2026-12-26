@@ -10,7 +10,7 @@ import { diagnoseQuery } from "../search/diagnose";
 
 const searchTestSchema = z.object({
   query: z.string().min(1).max(500).trim(),
-  filters: z.record(z.unknown()).optional(),
+  filters: z.record(z.string(), z.unknown()).optional(),
 });
 
 export function registerAdminSearchTestRoutes(app: Express): void {

@@ -58,7 +58,7 @@ export function registerAnalyticsRoutes(app: Express): void {
       console.error("Click tracking error:", err);
       // Return 400 for validation errors, not 200 with success: false
       if (err instanceof z.ZodError) {
-        return res.status(400).json(createErrorResponse("Invalid click data", undefined, err.errors));
+        return res.status(400).json(createErrorResponse("Invalid click data", undefined, err.issues));
       }
       res.status(500).json(createErrorResponse("Failed to track click"));
     }

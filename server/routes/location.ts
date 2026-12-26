@@ -107,7 +107,7 @@ export function registerLocationRoutes(app: Express): void {
     } catch (err) {
       if (err instanceof z.ZodError) {
         return res.status(400).json(
-          createErrorResponse("Invalid address input", undefined, err.errors as any)
+          createErrorResponse("Invalid address input", undefined, err.issues as any)
         );
       }
       console.error("Geocode error:", err instanceof Error ? err.message : err);
