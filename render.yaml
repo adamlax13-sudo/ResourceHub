@@ -6,7 +6,7 @@ services:
     plan: free  # Change to 'starter' or higher for production
     buildCommand: npm ci && npm run build
     startCommand: npm start
-    healthCheckPath: /
+    healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
